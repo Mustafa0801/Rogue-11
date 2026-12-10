@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var weapon: Node2D = $Weapon
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -36,8 +37,10 @@ func _physics_process(delta: float) -> void:
 	# flipping sprite
 	if direction < 0:
 		animated_sprite.flip_h = true
-	else:
+		weapon.flip()
+	elif direction > 0:
 		animated_sprite.flip_h = false
+		weapon.reset()
 	
 	# playing animation
 	if is_on_floor():
