@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://f8tn31otbe7h"]
+
+[ext_resource type="Script" uid="uid://danjk66n2dbix" path="res://Scripts/spawner.gd" id="1_2bop2"]
+[ext_resource type="PackedScene" uid="uid://y4704rlktnkc" path="res://Scenes/blood_monster.tscn" id="2_t512v"]
+[ext_resource type="PackedScene" uid="uid://cw0wo3qm8a7ol" path="res://Scenes/demon.tscn" id="3_gjq3i"]
+[ext_resource type="PackedScene" uid="uid://co0vbgyhmlljq" path="res://Scenes/skeleton.tscn" id="4_yocef"]
+[ext_resource type="PackedScene" uid="uid://de5pnkuem0vg" path="res://Scenes/golem.tscn" id="5_kh5ph"]
+[ext_resource type="PackedScene" uid="uid://bjdec60gdlanw" path="res://Scenes/reaper.tscn" id="6_xbrvg"]
+[ext_resource type="Texture2D" uid="uid://cg5smhckmiy4a" path="res://icon.svg" id="7_gjq3i"]
+
+[node name="Spawner" type="Node2D" unique_id=307570384]
+script = ExtResource("1_2bop2")
+blood_monster = ExtResource("2_t512v")
+demon = ExtResource("3_gjq3i")
+skeleton = ExtResource("4_yocef")
+golem = ExtResource("5_kh5ph")
+reaper = ExtResource("6_xbrvg")
+
+[node name="Timer" type="Timer" parent="." unique_id=928204646]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1373342427]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_gjq3i")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

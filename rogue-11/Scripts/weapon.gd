@@ -4,8 +4,6 @@ var attack_points: float = 10.0
 var rarity: String = "common"
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	print("boom")
-	
 	if Input.is_action_pressed("attack"):
 		if area is HitboxComponent:
 			var enemy: HitboxComponent = area

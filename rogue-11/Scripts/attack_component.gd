@@ -10,4 +10,5 @@ func attack() -> float:
 	return attack_damage
 	
 func walk() -> void:
+	await get_tree().create_timer(0.35).timeout
 	animated_sprite.play("walk")

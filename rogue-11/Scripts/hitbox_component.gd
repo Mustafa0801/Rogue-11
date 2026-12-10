@@ -19,7 +19,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _on_timer_timeout() -> void:
 	print("attack")
-	if attack_component:
+	if attack_component and health_component.health > 0:
 		var damage_to_player: float = attack_component.attack()
 		if player_body:
 			player_body.take_damage(damage_to_player)
@@ -27,5 +27,5 @@ func _on_timer_timeout() -> void:
 
 func _on_body_exited(_body: Node2D) -> void:
 	$Timer.stop()
-	if attack_component:
+	if attack_component and health_component.health > 0:
 		attack_component.walk()

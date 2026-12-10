@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cw0wo3qm8a7ol"]
 
-[ext_resource type="Texture2D" uid="uid://nmre7mdraq7v" path="res://Assets/Demon_A/Demon_A/Demon_A_Attack01.png" id="1_0830c"]
+[ext_resource type="Texture2D" uid="uid://nmre7mdraq7v" path="res://Assets/Enemies/Demon_A/Demon_A_Attack01.png" id="1_0830c"]
 [ext_resource type="PackedScene" uid="uid://cpvv64qvu7krb" path="res://Scenes/health_component.tscn" id="2_287tu"]
-[ext_resource type="Texture2D" uid="uid://ck2q2jqix1dv8" path="res://Assets/Demon_A/Demon_A/Demon_A_Death.png" id="2_ghaa6"]
-[ext_resource type="Texture2D" uid="uid://scv6tn5rn1do" path="res://Assets/Demon_A/Demon_A/Demon_A_Walk.png" id="3_1dp5w"]
+[ext_resource type="Texture2D" uid="uid://ck2q2jqix1dv8" path="res://Assets/Enemies/Demon_A/Demon_A_Death.png" id="2_ghaa6"]
+[ext_resource type="Texture2D" uid="uid://scv6tn5rn1do" path="res://Assets/Enemies/Demon_A/Demon_A_Walk.png" id="3_1dp5w"]
 [ext_resource type="PackedScene" uid="uid://c4h60n4403rjr" path="res://Scenes/hitbox_component.tscn" id="3_0830c"]
 [ext_resource type="PackedScene" uid="uid://c5eri3lprjmhh" path="res://Scenes/movement_component.tscn" id="4_jagv4"]
 [ext_resource type="PackedScene" uid="uid://bgal5fngjj3x0" path="res://Scenes/attack_component.tscn" id="5_jagv4"]
@@ -125,7 +125,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_scl1n")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 6.0
 }, {
@@ -159,6 +159,69 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="Animation" id="Animation_jagv4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_wlxd6"]
+resource_name = "death"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"death"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.56666666),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8hj30"]
+_data = {
+&"RESET": SubResource("Animation_jagv4"),
+&"death": SubResource("Animation_wlxd6")
+}
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_6fe6u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1i8db"]
@@ -170,21 +233,24 @@ collision_mask = 12
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1796213126]
 sprite_frames = SubResource("SpriteFrames_utgcl")
-animation = &"walk"
+animation = &"attack"
 autoplay = "walk"
-frame_progress = 0.80121624
 
-[node name="Movement Component" parent="." unique_id=40736333 node_paths=PackedStringArray("enemy") instance=ExtResource("4_jagv4")]
-SPEED = 100.0
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1362453857]
+libraries/ = SubResource("AnimationLibrary_8hj30")
+
+[node name="Movement Component" parent="." unique_id=40736333 node_paths=PackedStringArray("animated_sprite", "enemy") instance=ExtResource("4_jagv4")]
+animated_sprite = NodePath("../AnimatedSprite2D")
+SPEED = 120.0
 enemy = NodePath("..")
 
 [node name="Attack Component" parent="." unique_id=2118231573 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("5_jagv4")]
-attack_damage = 15.0
+attack_damage = 12.0
 animated_sprite = NodePath("../AnimatedSprite2D")
 
-[node name="Health Component" parent="." unique_id=811196897 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("2_287tu")]
+[node name="Health Component" parent="." unique_id=811196897 node_paths=PackedStringArray("animation") instance=ExtResource("2_287tu")]
 max_health = 25.0
-animated_sprite = NodePath("../AnimatedSprite2D")
+animation = NodePath("../AnimationPlayer")
 
 [node name="Hitbox Component" parent="." unique_id=678202230 node_paths=PackedStringArray("health_component", "attack_component") instance=ExtResource("3_0830c")]
 health_component = NodePath("../Health Component")

@@ -8,7 +8,7 @@ collision_mask = 5
 script = ExtResource("1_4ww2r")
 
 [node name="Timer" type="Timer" parent="." unique_id=1524154110]
-wait_time = 0.7
+wait_time = 0.25
 one_shot = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
