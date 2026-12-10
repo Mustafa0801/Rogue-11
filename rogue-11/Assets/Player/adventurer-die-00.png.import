@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://50qbxiuic6pl"
-path="res://.godot/imported/PlayerSprite.png-44028d11d58ad1af327970c9d3e22896.ctex"
+uid="uid://bis0mhglqmvdy"
+path="res://.godot/imported/adventurer-die-00.png-cdab695058ae346e288f9738901e7a05.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/PlayerSprite.png"
-dest_files=["res://.godot/imported/PlayerSprite.png-44028d11d58ad1af327970c9d3e22896.ctex"]
+source_file="res://Assets/Player/adventurer-die-00.png"
+dest_files=["res://.godot/imported/adventurer-die-00.png-cdab695058ae346e288f9738901e7a05.ctex"]
 
 [params]
 

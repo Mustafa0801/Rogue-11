@@ -34,7 +34,7 @@ func flip() -> void:
 	$Effects.flip_h = true
 	$Effects.offset.x = -75.0
 	
-	$Hitbox.position.x = -26.0
+	$Hitbox.position.x = -29.0
 
 
 func reset() -> void:

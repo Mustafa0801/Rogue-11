@@ -532,18 +532,19 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_l036s"]
-radius = 13.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fruj5"]
+radius = 14.0
+height = 38.0
 
 [node name="Weapon" type="Node2D" unique_id=557215041]
 script = ExtResource("1_qv81b")
 
 [node name="Sword" type="AnimatedSprite2D" parent="." unique_id=1753729444]
 sprite_frames = SubResource("SpriteFrames_utgcl")
-animation = &"swing_legendary"
-frame_progress = 0.5640462
+animation = &"idle_common"
 
 [node name="Effects" type="AnimatedSprite2D" parent="." unique_id=1106987916]
+visible = false
 position = Vector2(18, -3)
 scale = Vector2(0.71875, 0.609375)
 sprite_frames = SubResource("SpriteFrames_6fe6u")
@@ -555,7 +556,7 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=257258031]
-position = Vector2(13, -3)
-shape = SubResource("CircleShape2D_l036s")
+position = Vector2(15, -2)
+shape = SubResource("CapsuleShape2D_fruj5")
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

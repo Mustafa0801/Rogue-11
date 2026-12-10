@@ -12,13 +12,13 @@ func _ready() -> void:
 
 func take_damage(damage: float) -> void:
 	health -= damage
-	print("damage taken: "+str(damage))
+	print("enemy damage taken: "+str(damage))
 	
 	if health <= 0:
 		die()
 	
 func die() -> void:
-	print("died")
+	print("enemy killed")
 	if animated_sprite:
 		animated_sprite.play("death")
 	

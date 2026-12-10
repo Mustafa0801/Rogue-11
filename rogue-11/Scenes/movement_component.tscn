@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c5eri3lprjmhh"]
+
+[ext_resource type="Script" uid="uid://bg2epvxjayc2" path="res://Scripts/movement_component.gd" id="1_ptdap"]
+
+[node name="Movement Component" type="Node2D" unique_id=40736333 node_paths=PackedStringArray("enemy")]
+script = ExtResource("1_ptdap")
+enemy = NodePath("")
