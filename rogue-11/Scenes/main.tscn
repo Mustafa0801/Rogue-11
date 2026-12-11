@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://jmemdcabmpox" path="res://Scenes/weapon.tscn" id="2_21xkr"]
 [ext_resource type="Texture2D" uid="uid://50qbxiuic6pl" path="res://Assets/Player/PlayerSprite.png" id="2_bo1nx"]
 [ext_resource type="Texture2D" uid="uid://bis0mhglqmvdy" path="res://Assets/Player/adventurer-die-00.png" id="2_jkdf5"]
-[ext_resource type="Texture2D" uid="uid://b1ehp5pupb8ic" path="res://Assets/background.png" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://b1ehp5pupb8ic" path="res://Assets/World/background.png" id="3_8gbba"]
 [ext_resource type="Texture2D" uid="uid://ipqbwtmsrxcb" path="res://Assets/Player/adventurer-die-01.png" id="3_wsu2k"]
-[ext_resource type="Texture2D" uid="uid://i5l27gl5yrrq" path="res://Assets/Tilesetv3.png" id="4_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://i5l27gl5yrrq" path="res://Assets/World/Tilesetv3.png" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://dmx1a0arlksp" path="res://Assets/Player/adventurer-die-02.png" id="4_k12tt"]
 [ext_resource type="Texture2D" uid="uid://dow6ieupgjika" path="res://Assets/Player/adventurer-die-03.png" id="5_h1bgf"]
-[ext_resource type="Texture2D" uid="uid://c87tvlubr5th8" path="res://Assets/crank_spritesheet.png" id="5_kry3j"]
+[ext_resource type="Texture2D" uid="uid://c87tvlubr5th8" path="res://Assets/World/crank_spritesheet.png" id="5_kry3j"]
 [ext_resource type="Texture2D" uid="uid://vueijpfcujk1" path="res://Assets/Player/adventurer-die-04.png" id="6_b3802"]
 [ext_resource type="Texture2D" uid="uid://bp7vc1na05e1" path="res://Assets/Player/adventurer-die-05.png" id="7_fevyy"]
 [ext_resource type="Texture2D" uid="uid://cldt5tu77md1o" path="res://Assets/Player/adventurer-die-06.png" id="8_hibaj"]
@@ -1221,9 +1221,19 @@ frame_progress = 1.0
 position = Vector2(1, 3)
 shape = SubResource("RectangleShape2D_6fe6u")
 
-[node name="Weapon" parent="Player" unique_id=557215041 instance=ExtResource("2_21xkr")]
+[node name="Weapon" parent="Player" unique_id=557215041 node_paths=PackedStringArray("drop_spawner") instance=ExtResource("2_21xkr")]
 z_index = 6
 position = Vector2(13, -1)
+drop_spawner = NodePath("../../Spawner")
+
+[node name="Pickup Area" type="Area2D" parent="Player/Weapon" unique_id=1267516373]
+position = Vector2(-13, 1)
+collision_layer = 32
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/Pickup Area" unique_id=192055650]
+position = Vector2(1, 3)
+shape = SubResource("RectangleShape2D_6fe6u")
 
 [node name="World Boundary" type="StaticBody2D" parent="." unique_id=1321489600]
 position = Vector2(-2, 94)
@@ -1321,7 +1331,6 @@ sprite_frames = SubResource("SpriteFrames_6fe6u")
 animation = &"1"
 
 [node name="Spawner" parent="." unique_id=307570384 instance=ExtResource("14_jkdf5")]
-position = Vector2(-203, -180)
+position = Vector2(0, -182)
 
-[node name="Spawner2" parent="." unique_id=2081946713 instance=ExtResource("14_jkdf5")]
-position = Vector2(227, -182)
+[connection signal="area_entered" from="Player/Weapon/Pickup Area" to="Player/Weapon" method="_on_pickup_area_area_entered"]

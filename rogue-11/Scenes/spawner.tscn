@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://de5pnkuem0vg" path="res://Scenes/golem.tscn" id="5_kh5ph"]
 [ext_resource type="PackedScene" uid="uid://bjdec60gdlanw" path="res://Scenes/reaper.tscn" id="6_xbrvg"]
 [ext_resource type="Texture2D" uid="uid://cg5smhckmiy4a" path="res://icon.svg" id="7_gjq3i"]
+[ext_resource type="PackedScene" uid="uid://cimigy3xav0sb" path="res://Scenes/sword_drop.tscn" id="7_yocef"]
 
 [node name="Spawner" type="Node2D" unique_id=307570384]
 script = ExtResource("1_2bop2")
@@ -15,11 +16,17 @@ demon = ExtResource("3_gjq3i")
 skeleton = ExtResource("4_yocef")
 golem = ExtResource("5_kh5ph")
 reaper = ExtResource("6_xbrvg")
+sword_drop = ExtResource("7_yocef")
 
-[node name="Timer" type="Timer" parent="." unique_id=928204646]
+[node name="Enemy Timer" type="Timer" parent="." unique_id=928204646]
+one_shot = true
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1373342427]
+[node name="placeholder_indicator" type="Sprite2D" parent="." unique_id=1373342427]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_gjq3i")
 
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[node name="Sword Timer" type="Timer" parent="." unique_id=1562135615]
+one_shot = true
+
+[connection signal="timeout" from="Enemy Timer" to="." method="_on_enemy_timer_timeout"]
+[connection signal="timeout" from="Sword Timer" to="." method="_on_sword_timer_timeout"]

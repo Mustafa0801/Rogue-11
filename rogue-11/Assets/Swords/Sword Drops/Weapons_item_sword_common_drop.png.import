@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c87tvlubr5th8"
-path="res://.godot/imported/crank_spritesheet.png-30965954f614cfa3abbea0c242643484.ctex"
+uid="uid://bkovoitvcam7x"
+path="res://.godot/imported/Weapons_item_sword_common_drop.png-ecf0b036dd69a3341164982f384b3f84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/crank_spritesheet.png"
-dest_files=["res://.godot/imported/crank_spritesheet.png-30965954f614cfa3abbea0c242643484.ctex"]
+source_file="res://Assets/Swords/Sword Drops/Weapons_item_sword_common_drop.png"
+dest_files=["res://.godot/imported/Weapons_item_sword_common_drop.png-ecf0b036dd69a3341164982f384b3f84.ctex"]
 
 [params]
 

@@ -15,6 +15,7 @@ var can_doublejump: bool = true
 const JUMP_BUFFER: float = 0.1
 var jump_buffer_timer: float = 0.0
 
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():

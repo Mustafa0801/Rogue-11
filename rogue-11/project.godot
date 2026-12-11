@@ -54,6 +54,9 @@ attack={
 2d_physics/layer_1="Player"
 2d_physics/layer_2="Enemies"
 2d_physics/layer_3="Weapons"
+2d_physics/layer_4="Tile"
+2d_physics/layer_5="Drop"
+2d_physics/layer_6="Player Pickup"
 
 [physics]
 
