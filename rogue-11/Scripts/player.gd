@@ -80,7 +80,9 @@ func take_damage(damage: float) -> void:
 	if health > 0:
 		health -= damage
 		print("player damage taken: "+str(damage))
-	else:
+		$HitSFX.play()
+		$AnimationPlayer.play("hit")
+	if health <= 0:
 		if not death_occured:
 			death_occured = true
 			can_move = false

@@ -22,12 +22,12 @@ var sword_available: bool = false
 signal sword_spawned(rarity: String)
 @export var sword_drop: PackedScene
 
-var min_time: float = 4.0
-var max_time: float = 6.0
+var min_time: float = 1.5
+var max_time: float = 3.0
 @onready var enemy_timer: Timer = $"Enemy Timer"
 
-var sword_min_time: float = 15.0
-var sword_max_time: float = 25.0
+var sword_min_time: float = 20.0
+var sword_max_time: float = 40.0
 @onready var sword_timer: Timer = $"Sword Timer"
 
 func change_diff(bm, dem, skel, gol, reap: float) -> void:
@@ -37,8 +37,8 @@ func change_diff(bm, dem, skel, gol, reap: float) -> void:
 	golem_chance = gol
 	reaper_chance = reap
 	
-	min_time -= 0.2
-	max_time -= 0.1
+	min_time -= 0.15
+	max_time -= 0.15
 
 func _ready() -> void:
 	enemy_timer.wait_time = randf_range(min_time, max_time)

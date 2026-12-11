@@ -7,6 +7,7 @@ extends Node
 
 func show_deathscreen() -> void:
 	Engine.time_scale = 0.3
+	Music.pitch_scale = 0.7
 	score_label.text = "Your score was: " + str(GameManager.score)
 	best_label.text = "Best score: " + str(GameManager.best)
 	game_over.visible = true
@@ -19,4 +20,5 @@ func _on_menu_button_pressed() -> void:
 	score_label.visible = false
 	best_label.visible = false
 	menu_button.visible = false
+	Music.pitch_scale = 1.0
 	GameManager.go_main_menu()

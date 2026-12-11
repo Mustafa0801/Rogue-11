@@ -16,8 +16,16 @@
 [ext_resource type="Texture2D" uid="uid://vueijpfcujk1" path="res://Assets/Player/adventurer-die-04.png" id="6_b3802"]
 [ext_resource type="Texture2D" uid="uid://bp7vc1na05e1" path="res://Assets/Player/adventurer-die-05.png" id="7_fevyy"]
 [ext_resource type="Texture2D" uid="uid://cldt5tu77md1o" path="res://Assets/Player/adventurer-die-06.png" id="8_hibaj"]
+[ext_resource type="Texture2D" uid="uid://cwydjtv0i67ud" path="res://Assets/Player/adventurer-hurt-00.png" id="13_3pmx8"]
+[ext_resource type="AudioStream" uid="uid://dol06dwwkqun1" path="res://Assets/FX/SFX/playerdamage.ogg" id="14_hibaj"]
 [ext_resource type="PackedScene" uid="uid://f8tn31otbe7h" path="res://Scenes/spawner.tscn" id="14_jkdf5"]
+[ext_resource type="Texture2D" uid="uid://cq01wvh7irqii" path="res://Assets/Player/adventurer-hurt-01.png" id="14_u50mg"]
 [ext_resource type="Script" uid="uid://c6hjb8h1vk3lc" path="res://Scripts/difficulty_crank.gd" id="14_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://cc7abdnrmpw2d" path="res://Assets/Player/adventurer-hurt-02.png" id="15_cbgmd"]
+[ext_resource type="AudioStream" uid="uid://dqe3wo2p34ul4" path="res://Assets/FX/SFX/playerdamage2.ogg" id="15_pdsj5"]
+[ext_resource type="AudioStream" uid="uid://caxr8bql84x0o" path="res://Assets/FX/SFX/death.ogg" id="16_pdsj5"]
+[ext_resource type="AudioStream" uid="uid://day71dhe77gsy" path="res://Assets/FX/SFX/shaking sfx.mp3" id="24_u50mg"]
+[ext_resource type="AudioStream" uid="uid://clbvuotva1ea1" path="res://Assets/FX/SFX/fire sfx.mp3" id="25_cbgmd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0oat"]
 bg_color = Color(0.22352941, 0, 0.003921569, 0.7529412)
@@ -38,7 +46,7 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48xlc"]
-bg_color = Color(0.7792914, 0.7792914, 0.7792913, 1)
+bg_color = Color(0.5971761, 0.5971762, 0.59717584, 1)
 border_width_left = 1
 border_width_right = 4
 border_width_bottom = 6
@@ -87,6 +95,18 @@ region = Rect2(48, 111, 48, 37)
 [sub_resource type="AtlasTexture" id="AtlasTexture_neg2b"]
 atlas = ExtResource("2_bo1nx")
 region = Rect2(96, 111, 48, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kltya"]
+atlas = ExtResource("13_3pmx8")
+region = Rect2(0, 0, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwxat"]
+atlas = ExtResource("14_u50mg")
+region = Rect2(0, 0, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa8k8"]
+atlas = ExtResource("15_cbgmd")
+region = Rect2(0, 0, 50, 37)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8gbba"]
 atlas = ExtResource("2_bo1nx")
@@ -227,6 +247,20 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_kltya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwxat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aa8k8")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_8gbba")
 }, {
 "duration": 1.0,
@@ -289,6 +323,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_b3802"]
 resource_name = "death"
@@ -344,12 +390,70 @@ tracks/3/keys = {
 "method": &"show_deathscreen"
 }]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DeathSFX:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_kqrg6"]
+resource_name = "hit"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"hurt"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.14),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.14),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(18.892157, 18.892157, 18.892157, 1), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fevyy"]
 _data = {
 &"RESET": SubResource("Animation_h1bgf"),
-&"death": SubResource("Animation_b3802")
+&"death": SubResource("Animation_b3802"),
+&"hit": SubResource("Animation_kqrg6")
 }
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_b3802"]
+streams_count = 2
+stream_0/stream = ExtResource("14_hibaj")
+stream_1/stream = ExtResource("15_pdsj5")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1i8db"]
 normal = Vector2(1, 0)
@@ -1379,12 +1483,14 @@ offset_top = 70.0
 offset_right = 94.0
 offset_bottom = 120.0
 theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.96004695, 0.10129873, 0.13086143, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("2_h1bgf")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_28flt")
-theme_override_styles/hover = SubResource("StyleBoxFlat_48xlc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_48xlc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_28flt")
 text = "MAIN MENU"
 
 [node name="Score" type="Label" parent="Deathscreen" unique_id=1740972519]
@@ -1406,16 +1512,18 @@ vertical_alignment = 1
 [node name="Best" type="Label" parent="Deathscreen" unique_id=1705059245]
 visible = false
 z_index = 6
-offset_left = -74.0
-offset_top = -6.0
-offset_right = 86.0
-offset_bottom = 22.0
+offset_left = -77.0
+offset_top = -4.0
+offset_right = 83.0
+offset_bottom = 24.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 4
 theme_override_fonts/font = ExtResource("2_h1bgf")
 theme_override_font_sizes/font_size = 32
 text = "Best score: "
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=492224833]
 zoom = Vector2(2.2, 2.2)
@@ -1451,6 +1559,14 @@ shape = SubResource("RectangleShape2D_6fe6u")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=710128062]
 libraries/ = SubResource("AnimationLibrary_fevyy")
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="Player" unique_id=356591286]
+stream = SubResource("AudioStreamRandomizer_b3802")
+bus = &"SFX"
+
+[node name="DeathSFX" type="AudioStreamPlayer2D" parent="Player" unique_id=1973146950]
+stream = ExtResource("16_pdsj5")
+bus = &"SFX"
 
 [node name="World Boundary" type="StaticBody2D" parent="." unique_id=1321489600]
 position = Vector2(-2, 94)
@@ -1554,6 +1670,17 @@ one_shot = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Difficulty Crank" unique_id=222728238]
 libraries/ = SubResource("AnimationLibrary_h1bgf")
+
+[node name="ShakeSFX" type="AudioStreamPlayer2D" parent="Difficulty Crank" unique_id=67394379]
+stream = ExtResource("24_u50mg")
+volume_db = 10.0
+bus = &"SFX"
+parameters/looping = true
+
+[node name="FireSFX" type="AudioStreamPlayer2D" parent="Difficulty Crank" unique_id=1842804548]
+stream = ExtResource("25_cbgmd")
+bus = &"SFX"
+parameters/looping = true
 
 [node name="Spawner" parent="." unique_id=307570384 instance=ExtResource("14_jkdf5")]
 position = Vector2(0, -182)

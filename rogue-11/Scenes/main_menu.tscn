@@ -1,3 +1,112 @@
 [gd_scene format=3 uid="uid://cvcj5qislyxgo"]
 
+[ext_resource type="Texture2D" uid="uid://c87tvlubr5th8" path="res://Assets/World/crank_spritesheet.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://dfnfdmx33p1u4" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="FontFile" uid="uid://bnyxrysjhcky5" path="res://Assets/boldpixels.ttf" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://b1ehp5pupb8ic" path="res://Assets/World/background.png" id="3_1ehe0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ehe0"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 6
+border_width_right = 14
+border_width_bottom = 20
+border_color = Color(0.39688924, 0.3968893, 0.396889, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ce3w2"]
+bg_color = Color(0.7792914, 0.7792914, 0.7792913, 1)
+border_width_left = 4
+border_width_right = 8
+border_width_bottom = 12
+border_color = Color(0.3137255, 0.3019608, 0.2901961, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Main Menu" type="Node2D" unique_id=256500509]
+script = ExtResource("1_ce3w2")
+
+[node name="Crank" type="Sprite2D" parent="." unique_id=1903815034]
+modulate = Color(0.44705883, 0.4392157, 0.7058824, 1)
+position = Vector2(640, 168.00002)
+scale = Vector2(10, 10)
+texture = ExtResource("1_28flt")
+region_enabled = true
+region_rect = Rect2(259, 256, 116, 121)
+
+[node name="Title" type="Label" parent="." unique_id=1479403846]
+z_index = 2
+offset_left = 408.0
+offset_top = 46.0
+offset_right = 858.0
+offset_bottom = 186.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 11
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 160
+text = "ROGUE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Highscore" type="Label" parent="." unique_id=1595238472]
+visible = false
+z_index = 2
+offset_left = 370.0
+offset_top = 324.0
+offset_right = 820.0
+offset_bottom = 464.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 11
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 96
+text = "Highscore: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Number" type="Label" parent="." unique_id=953601980]
+z_index = 2
+offset_left = 404.0
+offset_top = 177.0
+offset_right = 854.0
+offset_bottom = 317.0
+theme_override_colors/font_color = Color(0.62471753, 0, 0.03991979, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 11
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 160
+text = "11"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=693730742]
+z_index = -1
+position = Vector2(640, 320)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("3_1ehe0")
+
+[node name="MenuButton" type="Button" parent="." unique_id=422188176]
+z_index = 6
+offset_left = 466.0
+offset_top = 483.0
+offset_right = 786.0
+offset_bottom = 613.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_hover_color = Color(0.8767231, 0.6467506, 0.18045828, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 32
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 96
+theme_override_styles/normal = SubResource("StyleBoxFlat_1ehe0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1ehe0")
+text = "PLAY
+"
+
+[connection signal="pressed" from="MenuButton" to="." method="_on_menu_button_pressed"]

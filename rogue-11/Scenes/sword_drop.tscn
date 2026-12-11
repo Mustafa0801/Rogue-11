@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://16s1t8apcav0" path="res://Scripts/sword_drop.gd" id="6_3ngxx"]
 [ext_resource type="Texture2D" uid="uid://bs6tng6nr3sdo" path="res://Assets/Swords/Sword Drops/Weapons_fire_fx.png" id="7_l8igm"]
 [ext_resource type="Texture2D" uid="uid://td14gb2p5d4g" path="res://Assets/Swords/Sword Drops/Weapons_item_shadow.png" id="8_jsu3o"]
+[ext_resource type="AudioStream" uid="uid://bdjgaostx8eby" path="res://Assets/FX/SFX/sword_drop.ogg" id="9_jsu3o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kypai"]
 atlas = ExtResource("1_ctepv")
@@ -330,5 +331,9 @@ region_rect = Rect2(0, 0, 32, 32)
 [node name="Shadow" type="Sprite2D" parent="." unique_id=56720664]
 position = Vector2(0, -3)
 texture = ExtResource("8_jsu3o")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1966322527]
+stream = ExtResource("9_jsu3o")
+bus = &"SFX"
 
 [connection signal="body_entered" from="Hitbox" to="AnimatedSprite" method="_on_hitbox_body_entered"]

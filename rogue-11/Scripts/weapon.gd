@@ -1,6 +1,6 @@
 extends Node2D
 
-var attack_points: float = 5.0
+var attack_points: float = 5
 var rarity: String = "common"
 var next_rarity: String
 var can_attack: bool = false

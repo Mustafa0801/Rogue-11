@@ -304,8 +304,11 @@ _data = {
 &"death": SubResource("Animation_kkqj4")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_3yf8f"]
+radius = 22.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_6grkn"]
-radius = 21.023796
+radius = 28.0
 
 [node name="Golem" type="CharacterBody2D" unique_id=1857723875]
 collision_layer = 2
@@ -340,7 +343,8 @@ attack_component = NodePath("../Attack Component")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox Component" unique_id=1949961004]
 position = Vector2(-1, -1)
-shape = SubResource("CircleShape2D_6grkn")
+shape = SubResource("CircleShape2D_3yf8f")
+debug_color = Color(0.48775578, 0.58550984, 5.7756904e-07, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1262811715]
 position = Vector2(-1, -1)
