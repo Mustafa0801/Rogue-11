@@ -22,9 +22,11 @@ func _on_timer_timeout() -> void:
 		var damage_to_player: float = attack_component.attack()
 		if player_body:
 			player_body.take_damage(damage_to_player)
+	$Timer.wait_time = 0.75
 	$Timer.start()
 
 func _on_body_exited(_body: Node2D) -> void:
 	$Timer.stop()
+	$Timer.wait_time = 0.15
 	if attack_component and health_component.health > 0:
 		attack_component.walk()

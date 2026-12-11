@@ -3,6 +3,7 @@ extends Node2D
 var attack_points: float = 5.0
 var rarity: String = "common"
 var next_rarity: String
+var can_attack: bool = false
 
 @export var drop_spawner: Spawner
 
@@ -17,13 +18,12 @@ func _ready() -> void:
 	drop_spawner.connect("sword_spawned", _on_sword_spawned)
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_pressed("attack"):
 		$Sword.play("swing_"+rarity)
 		
 		$Effects.visible = true
 		$Effects.play(rarity)
-	
-	elif Input.is_action_just_released("attack"):
+	else:
 		$Sword.play("idle_"+rarity)
 		$Effects.visible = false
 

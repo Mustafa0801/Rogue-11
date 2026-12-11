@@ -1,8 +1,11 @@
 [gd_scene format=4 uid="uid://isbq77bvano5"]
 
 [ext_resource type="Script" uid="uid://6nhjb6hsob4t" path="res://Scripts/player.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://qdedcqts6b8h" path="res://Scripts/game_manager.gd" id="1_k12tt"]
 [ext_resource type="PackedScene" uid="uid://jmemdcabmpox" path="res://Scenes/weapon.tscn" id="2_21xkr"]
+[ext_resource type="Script" uid="uid://cu06g5uw4p7du" path="res://Scripts/deathscreen.gd" id="2_b3802"]
 [ext_resource type="Texture2D" uid="uid://50qbxiuic6pl" path="res://Assets/Player/PlayerSprite.png" id="2_bo1nx"]
+[ext_resource type="FontFile" uid="uid://bnyxrysjhcky5" path="res://Assets/boldpixels.ttf" id="2_h1bgf"]
 [ext_resource type="Texture2D" uid="uid://bis0mhglqmvdy" path="res://Assets/Player/adventurer-die-00.png" id="2_jkdf5"]
 [ext_resource type="Texture2D" uid="uid://b1ehp5pupb8ic" path="res://Assets/World/background.png" id="3_8gbba"]
 [ext_resource type="Texture2D" uid="uid://ipqbwtmsrxcb" path="res://Assets/Player/adventurer-die-01.png" id="3_wsu2k"]
@@ -14,6 +17,36 @@
 [ext_resource type="Texture2D" uid="uid://bp7vc1na05e1" path="res://Assets/Player/adventurer-die-05.png" id="7_fevyy"]
 [ext_resource type="Texture2D" uid="uid://cldt5tu77md1o" path="res://Assets/Player/adventurer-die-06.png" id="8_hibaj"]
 [ext_resource type="PackedScene" uid="uid://f8tn31otbe7h" path="res://Scenes/spawner.tscn" id="14_jkdf5"]
+[ext_resource type="Script" uid="uid://c6hjb8h1vk3lc" path="res://Scripts/difficulty_crank.gd" id="14_wsu2k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x0oat"]
+bg_color = Color(0.22352941, 0, 0.003921569, 0.7529412)
+expand_margin_left = 320.0
+expand_margin_top = 160.0
+expand_margin_right = 320.0
+expand_margin_bottom = 320.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28flt"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_right = 6
+border_width_bottom = 8
+border_color = Color(0.39688924, 0.3968893, 0.396889, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48xlc"]
+bg_color = Color(0.7792914, 0.7792914, 0.7792913, 1)
+border_width_left = 1
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(0.3137255, 0.3019608, 0.2901961, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r33sp"]
 atlas = ExtResource("2_bo1nx")
@@ -241,6 +274,82 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6fe6u"]
 size = Vector2(12, 28)
+
+[sub_resource type="Animation" id="Animation_h1bgf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_b3802"]
+resource_name = "death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"death"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Weapon")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.43333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Deathscreen")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.76666665),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show_deathscreen"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fevyy"]
+_data = {
+&"RESET": SubResource("Animation_h1bgf"),
+&"death": SubResource("Animation_b3802")
+}
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1i8db"]
 normal = Vector2(1, 0)
@@ -1199,7 +1308,114 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_wsu2k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_k12tt"]
+resource_name = "shake"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1), Vector2(1, -1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h1bgf"]
+_data = {
+&"RESET": SubResource("Animation_wsu2k"),
+&"shake": SubResource("Animation_k12tt")
+}
+
 [node name="Main" type="Node2D" unique_id=1333671316]
+
+[node name="GameManager" type="Node" parent="." unique_id=1595984551]
+script = ExtResource("1_k12tt")
+
+[node name="Deathscreen" type="Node" parent="." unique_id=503035077]
+script = ExtResource("2_b3802")
+
+[node name="Game Over" type="Label" parent="Deathscreen" unique_id=1890073372]
+visible = false
+z_index = 6
+offset_left = -134.0
+offset_top = -125.0
+offset_right = 142.0
+offset_bottom = -69.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("2_h1bgf")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_x0oat")
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="Deathscreen" unique_id=1885294983]
+visible = false
+z_index = 6
+offset_left = -106.0
+offset_top = 70.0
+offset_right = 94.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_h1bgf")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_28flt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_48xlc")
+text = "MAIN MENU"
+
+[node name="Score" type="Label" parent="Deathscreen" unique_id=1740972519]
+visible = false
+z_index = 6
+offset_left = -215.0
+offset_top = -63.0
+offset_right = 221.0
+offset_bottom = -7.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_h1bgf")
+theme_override_font_sizes/font_size = 32
+text = "Your score was: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Best" type="Label" parent="Deathscreen" unique_id=1705059245]
+visible = false
+z_index = 6
+offset_left = -74.0
+offset_top = -6.0
+offset_right = 86.0
+offset_bottom = 22.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_h1bgf")
+theme_override_font_sizes/font_size = 32
+text = "Best score: "
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=492224833]
 zoom = Vector2(2.2, 2.2)
@@ -1214,8 +1430,6 @@ script = ExtResource("1_jjgbg")
 sprite_frames = SubResource("SpriteFrames_utgcl")
 animation = &"death"
 autoplay = "idle"
-frame = 6
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1459381547]
 position = Vector2(1, 3)
@@ -1234,6 +1448,9 @@ collision_mask = 16
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Weapon/Pickup Area" unique_id=192055650]
 position = Vector2(1, 3)
 shape = SubResource("RectangleShape2D_6fe6u")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=710128062]
+libraries/ = SubResource("AnimationLibrary_fevyy")
 
 [node name="World Boundary" type="StaticBody2D" parent="." unique_id=1321489600]
 position = Vector2(-2, 94)
@@ -1324,13 +1541,23 @@ z_index = -1
 tile_map_data = PackedByteArray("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AAASAAEAAAAGAAUAAAARAP7/AAAFAAcAAAARAP//AAAFAAcAAAASAP7/AAAGAAcAAAASAP//AAAGAAcAAAARAPz/AAAFAAcAAAARAP3/AAAFAAcAAAASAPz/AAAGAAcAAAASAP3/AAAGAAcAAAARAPr/AAAFAAcAAAARAPv/AAAFAAcAAAASAPr/AAAGAAcAAAASAPv/AAAGAAcAAAARAPn/AAAFAAcAAAASAPn/AAAGAAcAAAARAPj/AAAFAAcAAAASAPj/AAAGAAcAAAARAPf/AAAFAAcAAAASAPf/AAAGAAcAAAARAPb/AAAFAAYAAAASAPb/AAAGAAYAAADt/wUAAAAHAA0AAADu/wUAAAAGAAsAAADu/wQAAAAGAAoAAADu/wMAAAAGAAoAAADu/wIAAAAGAAoAAADu/wEAAAAIAAkAAADt/wQAAAAFAAoAAADt/wMAAAAHAAoAAADt/wIAAAAFAAoAAADt/wEAAAAFAAkAAADt//v/AAANABoAAADt//z/AAAPACMAAADu//v/AAAOABoAAADu//z/AAANACMAAADt//f/AAANABgAAADt//j/AAANABkAAADt//n/AAANABoAAADt//r/AAANABoAAADu//f/AAAOABgAAADu//j/AAAOABkAAADu//n/AAAOABoAAADu//r/AAAOABoAAADt//3/AAADAAIAAADu//3/AAAEAAIAAADt//7/AAADAAMAAADt////AAADAAQAAADu//7/AAAEAAMAAADu////AAAEAAQAAADt/wAAAAADAAUAAADu/wAAAAAEAAUAAAD4//v/AAAFABkAAAD5//v/AAAGABkAAAANAPz/AAAFABcAAAANAP3/AAAFABgAAAAOAPz/AAAGABcAAAAOAP3/AAAGABgAAAAFAPj/AAAFABcAAAAFAPn/AAAFABgAAAAGAPj/AAAGABcAAAAGAPn/AAAGABgAAAD3/wEAAAAFABcAAAD3/wIAAAAFABgAAAD4/wEAAAAGABcAAAD4/wIAAAAGABgAAAAGAAEAAAAOAAUAAAAHAAEAAAAPAAUAAAD4//n/AAAFABcAAAD4//r/AAAFABgAAAD5//n/AAAGABcAAAD5//r/AAAGABgAAAAIAAAAAAAFABcAAAAIAAEAAAAFABgAAAAJAAAAAAAGABcAAAAJAAEAAAAGABgAAADx//z/AAAFABcAAADx//3/AAAFABgAAADy//z/AAAGABcAAADy//3/AAAGABgAAAA=")
 tile_set = SubResource("TileSet_utgcl")
 
-[node name="Difficulty Crank" type="AnimatedSprite2D" parent="." unique_id=1106635890]
+[node name="Difficulty Crank" type="AnimatedSprite2D" parent="." unique_id=1106635890 node_paths=PackedStringArray("enemy_spawn")]
 position = Vector2(0, -40)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_6fe6u")
 animation = &"1"
+script = ExtResource("14_wsu2k")
+enemy_spawn = NodePath("../Spawner")
+
+[node name="Diff Timer" type="Timer" parent="Difficulty Crank" unique_id=2129809242]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Difficulty Crank" unique_id=222728238]
+libraries/ = SubResource("AnimationLibrary_h1bgf")
 
 [node name="Spawner" parent="." unique_id=307570384 instance=ExtResource("14_jkdf5")]
 position = Vector2(0, -182)
 
+[connection signal="pressed" from="Deathscreen/MenuButton" to="Deathscreen" method="_on_menu_button_pressed"]
 [connection signal="area_entered" from="Player/Weapon/Pickup Area" to="Player/Weapon" method="_on_pickup_area_area_entered"]
+[connection signal="timeout" from="Difficulty Crank/Diff Timer" to="Difficulty Crank" method="_on_diff_timer_timeout"]

@@ -85,7 +85,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qt1qk")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -96,7 +96,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uebny")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
 "speed": 4.0
 }, {
@@ -195,8 +195,9 @@ collision_mask = 12
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1859490078]
 sprite_frames = SubResource("SpriteFrames_ew5mc")
-animation = &"walk"
+animation = &"death"
 autoplay = "walk"
+frame = 1
 flip_h = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=134295931]
