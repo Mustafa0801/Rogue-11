@@ -357,6 +357,10 @@ _data = {
 radius = 17.0
 height = 56.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3l8k"]
+radius = 25.0
+height = 56.0
+
 [node name="Reaper" type="CharacterBody2D" unique_id=1900561652]
 collision_layer = 2
 collision_mask = 12
@@ -382,17 +386,19 @@ max_health = 130.0
 animation = NodePath("../AnimationPlayer")
 
 [node name="Attack Component" parent="." unique_id=2118231573 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("3_a8mjq")]
-attack_damage = 40.0
+attack_damage = 50.0
 animated_sprite = NodePath("../AnimatedSprite2D")
 
 [node name="Hitbox Component" parent="." unique_id=678202230 node_paths=PackedStringArray("health_component", "attack_component") instance=ExtResource("4_ecacd")]
 health_component = NodePath("../Health Component")
 attack_component = NodePath("../Attack Component")
+attack_time = 0.22
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox Component" unique_id=374322005]
 position = Vector2(2, 16)
 shape = SubResource("CapsuleShape2D_4os71")
+debug_color = Color(0.14657897, 0.60901576, 0, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1689875850]
 position = Vector2(2, 16)
-shape = SubResource("CapsuleShape2D_4os71")
+shape = SubResource("CapsuleShape2D_i3l8k")

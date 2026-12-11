@@ -256,6 +256,7 @@ animation = NodePath("../AnimationPlayer")
 [node name="Hitbox Component" parent="." unique_id=678202230 node_paths=PackedStringArray("health_component", "attack_component") instance=ExtResource("3_0830c")]
 health_component = NodePath("../Health Component")
 attack_component = NodePath("../Attack Component")
+attack_time = 0.17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox Component" unique_id=1511754299]
 position = Vector2(3, 0)

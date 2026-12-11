@@ -260,6 +260,7 @@ enemy = NodePath("..")
 [node name="Hitbox Component" parent="." unique_id=678202230 node_paths=PackedStringArray("health_component", "attack_component") instance=ExtResource("4_fruj5")]
 health_component = NodePath("../Health Component")
 attack_component = NodePath("../Attack Component")
+attack_time = 0.12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox Component" unique_id=997424364]
 position = Vector2(2, 0)

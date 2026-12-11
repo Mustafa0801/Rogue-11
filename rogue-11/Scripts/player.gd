@@ -4,6 +4,7 @@ class_name Player
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var weapon: Node2D = $Weapon
+@export var health_bar: ProgressBar 
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
@@ -17,6 +18,9 @@ var jump_buffer_timer: float = 0.0
 
 var can_move: bool = true
 var death_occured: bool = false
+
+func _ready() -> void:
+	health_bar.value = int(MAX_HEALTH)
 
 func _physics_process(delta: float) -> void:
 	if can_move:
@@ -79,7 +83,8 @@ func _physics_process(delta: float) -> void:
 func take_damage(damage: float) -> void:
 	if health > 0:
 		health -= damage
-		print("player damage taken: "+str(damage))
+		health_bar.value = roundi(health)
+		health_bar.get_node("AnimationPlayer").play("damage")
 		$HitSFX.play()
 		$AnimationPlayer.play("hit")
 	if health <= 0:

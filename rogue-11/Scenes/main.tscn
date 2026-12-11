@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bis0mhglqmvdy" path="res://Assets/Player/adventurer-die-00.png" id="2_jkdf5"]
 [ext_resource type="Texture2D" uid="uid://b1ehp5pupb8ic" path="res://Assets/World/background.png" id="3_8gbba"]
 [ext_resource type="Texture2D" uid="uid://ipqbwtmsrxcb" path="res://Assets/Player/adventurer-die-01.png" id="3_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://c1y6xu6vh8vpe" path="res://Assets/FX/electric_impact_64x64_10f.png" id="4_1w6v2"]
 [ext_resource type="Texture2D" uid="uid://i5l27gl5yrrq" path="res://Assets/World/Tilesetv3.png" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://dmx1a0arlksp" path="res://Assets/Player/adventurer-die-02.png" id="4_k12tt"]
 [ext_resource type="Texture2D" uid="uid://dow6ieupgjika" path="res://Assets/Player/adventurer-die-03.png" id="5_h1bgf"]
@@ -24,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://cc7abdnrmpw2d" path="res://Assets/Player/adventurer-hurt-02.png" id="15_cbgmd"]
 [ext_resource type="AudioStream" uid="uid://dqe3wo2p34ul4" path="res://Assets/FX/SFX/playerdamage2.ogg" id="15_pdsj5"]
 [ext_resource type="AudioStream" uid="uid://caxr8bql84x0o" path="res://Assets/FX/SFX/death.ogg" id="16_pdsj5"]
+[ext_resource type="AudioStream" uid="uid://b8cpvyvc1tdhr" path="res://Assets/FX/SFX/Sword Pickup sfx.mp3" id="21_ueoa1"]
 [ext_resource type="AudioStream" uid="uid://day71dhe77gsy" path="res://Assets/FX/SFX/shaking sfx.mp3" id="24_u50mg"]
 [ext_resource type="AudioStream" uid="uid://clbvuotva1ea1" path="res://Assets/FX/SFX/fire sfx.mp3" id="25_cbgmd"]
 
@@ -55,6 +57,189 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbgmd"]
+bg_color = Color(0.08078333, 0.08078336, 0.08078327, 1)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+shadow_color = Color(0, 0, 0, 0.60784316)
+shadow_size = 1
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1w6v2"]
+bg_color = Color(0.44779682, 0, 0.03281225, 1)
+corner_radius_top_left = 6
+corner_radius_bottom_right = 6
+corner_detail = 1
+
+[sub_resource type="Animation" id="Animation_cbgmd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FX:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FX:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_1w6v2"]
+resource_name = "damage"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(0, 0, 0),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(18.892157, 18.892157, 18.892157, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FX:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FX:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.049999997, 0.099999994, 0.15, 0.19999999, 0.24999999, 0.3, 0.35, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FX:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ueoa1"]
+_data = {
+&"RESET": SubResource("Animation_cbgmd"),
+&"damage": SubResource("Animation_1w6v2")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqrg6"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwwfm"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8vy0"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jut3y"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2nl5"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmskm"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdkp6"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54nrm"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55jeb"]
+atlas = ExtResource("4_1w6v2")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1i8db"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqrg6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwwfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8vy0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jut3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2nl5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dmskm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdkp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54nrm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_55jeb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 16.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r33sp"]
 atlas = ExtResource("2_bo1nx")
@@ -1528,11 +1713,36 @@ vertical_alignment = 1
 [node name="Camera2D" type="Camera2D" parent="." unique_id=492224833]
 zoom = Vector2(2.2, 2.2)
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1602374859]
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1833968976]
+z_index = 5
+custom_maximum_size = Vector2(1000, 1000)
+offset_left = 156.0
+offset_top = -138.0
+offset_right = 256.0
+offset_bottom = -118.0
+scale = Vector2(1.3, 1.3)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_h1bgf")
+theme_override_styles/background = SubResource("StyleBoxFlat_cbgmd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1w6v2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HealthBar" unique_id=359865830]
+libraries/ = SubResource("AnimationLibrary_ueoa1")
+
+[node name="FX" type="AnimatedSprite2D" parent="HealthBar" unique_id=512521158]
+visible = false
+position = Vector2(50, 17.69231)
+rotation = 1.5707964
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_1i8db")
+frame = 1
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1602374859 node_paths=PackedStringArray("health_bar")]
 z_index = 3
 position = Vector2(-5, 43)
 collision_mask = 9
 script = ExtResource("1_jjgbg")
+health_bar = NodePath("../HealthBar")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1421564317]
 sprite_frames = SubResource("SpriteFrames_utgcl")
@@ -1547,6 +1757,10 @@ shape = SubResource("RectangleShape2D_6fe6u")
 z_index = 6
 position = Vector2(13, -1)
 drop_spawner = NodePath("../../Spawner")
+
+[node name="PickupSFX" type="AudioStreamPlayer2D" parent="Player/Weapon" unique_id=824104906]
+stream = ExtResource("21_ueoa1")
+bus = &"SFX"
 
 [node name="Pickup Area" type="Area2D" parent="Player/Weapon" unique_id=1267516373]
 position = Vector2(-13, 1)

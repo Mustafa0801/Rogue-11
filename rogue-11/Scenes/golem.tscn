@@ -329,7 +329,7 @@ max_health = 90.0
 animation = NodePath("../AnimationPlayer")
 
 [node name="Attack Component" parent="." unique_id=2118231573 node_paths=PackedStringArray("animated_sprite") instance=ExtResource("2_3yf8f")]
-attack_damage = 50.0
+attack_damage = 45.0
 animated_sprite = NodePath("../AnimatedSprite2D")
 
 [node name="Movement Component" parent="." unique_id=40736333 node_paths=PackedStringArray("animated_sprite", "enemy") instance=ExtResource("3_tspt6")]
@@ -340,6 +340,7 @@ enemy = NodePath("..")
 [node name="Hitbox Component" parent="." unique_id=678202230 node_paths=PackedStringArray("health_component", "attack_component") instance=ExtResource("4_t2gh5")]
 health_component = NodePath("../Health Component")
 attack_component = NodePath("../Attack Component")
+attack_time = 0.25
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox Component" unique_id=1949961004]
 position = Vector2(-1, -1)

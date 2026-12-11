@@ -573,6 +573,7 @@ libraries/ = SubResource("AnimationLibrary_4831x")
 
 [node name="ExplosionSFX" type="AudioStreamPlayer2D" parent="." unique_id=1483552691]
 stream = SubResource("AudioStreamRandomizer_utgcl")
+volume_db = 4.0
 bus = &"SFX"
 
 [node name="HitSFX" type="AudioStreamPlayer2D" parent="." unique_id=1134688333]

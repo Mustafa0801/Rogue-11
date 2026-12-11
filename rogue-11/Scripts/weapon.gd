@@ -45,6 +45,7 @@ func pick_up() -> void:
 	
 	rarity = next_rarity
 	$Sword.play("idle_"+rarity)
+	$PickupSFX.play(2)
 	$Effects.visible = false
 
 func _on_pickup_area_area_entered(area: Area2D) -> void:

@@ -10,7 +10,6 @@ func _ready() -> void:
 
 func add_score(points: int) -> void:
 	score += points
-	print(score)
 	if score > best:
 		best = score
 
