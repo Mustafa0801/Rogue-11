@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://co0vbgyhmlljq" path="res://Scenes/skeleton.tscn" id="4_yocef"]
 [ext_resource type="PackedScene" uid="uid://de5pnkuem0vg" path="res://Scenes/golem.tscn" id="5_kh5ph"]
 [ext_resource type="PackedScene" uid="uid://bjdec60gdlanw" path="res://Scenes/reaper.tscn" id="6_xbrvg"]
-[ext_resource type="Texture2D" uid="uid://cg5smhckmiy4a" path="res://icon.svg" id="7_gjq3i"]
 [ext_resource type="PackedScene" uid="uid://cimigy3xav0sb" path="res://Scenes/sword_drop.tscn" id="7_yocef"]
 
 [node name="Spawner" type="Node2D" unique_id=307570384]
@@ -23,7 +22,6 @@ one_shot = true
 
 [node name="placeholder_indicator" type="Sprite2D" parent="." unique_id=1373342427]
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("7_gjq3i")
 
 [node name="Sword Timer" type="Timer" parent="." unique_id=1562135615]
 one_shot = true

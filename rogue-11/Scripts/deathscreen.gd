@@ -20,5 +20,4 @@ func _on_menu_button_pressed() -> void:
 	score_label.visible = false
 	best_label.visible = false
 	menu_button.visible = false
-	Music.pitch_scale = 1.0
 	GameManager.go_main_menu()

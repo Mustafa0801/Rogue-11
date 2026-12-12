@@ -15,4 +15,7 @@ func add_score(points: int) -> void:
 
 func go_main_menu() -> void:
 	score = 0
+	Music.pitch_scale = 1.0
+	Music.play()
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+	

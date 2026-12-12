@@ -23,38 +23,38 @@ func _on_diff_timer_timeout() -> void:
 	
 	match diff_level:
 		2:
-			enemy_spawn.change_diff(0.55, 0.35, 0.1, 0, 0)
+			enemy_spawn.change_diff(0.55, 0.35, 0.1, 0, 0, 0, 0)
 		3:
-			enemy_spawn.change_diff(0.4, 0.4, 0.2, 0, 0)
+			enemy_spawn.change_diff(0.4, 0.4, 0.2, 0, 0, 0, 0)
 			animation_player.play("shake")
 			animation_player.speed_scale = 0.75
 			$ShakeSFX.play()
 		4:
-			enemy_spawn.change_diff(0.3, 0.5, 0.2, 0, 0)
+			enemy_spawn.change_diff(0.3, 0.5, 0.2, 0, 0, 0, 0)
 			animation_player.speed_scale = 0.9
 		5:
-			enemy_spawn.change_diff(0.15, 0.55, 0.3, 0, 0)
+			enemy_spawn.change_diff(0.15, 0.55, 0.3, 0, 0, 0.5, 1.0)
 			animation_player.speed_scale = 1
 		6:
-			enemy_spawn.change_diff(0.05, 0.5, 0.4, 0.05, 0)
+			enemy_spawn.change_diff(0.05, 0.5, 0.4, 0.05, 0, 1.5, 2.0)
 			animation_player.speed_scale = 1.2
 		7:
-			enemy_spawn.change_diff(0, 0.3, 0.55, 0.15, 0)
+			enemy_spawn.change_diff(0, 0.3, 0.55, 0.15, 0, 0, 0)
 			animation_player.speed_scale = 1.5
 		8:
-			enemy_spawn.change_diff(0, 0.15, 0.6, 0.25, 0)
+			enemy_spawn.change_diff(0, 0.15, 0.6, 0.25, 0, 0, 0)
 			animation_player.speed_scale = 1.7
 		9:
-			enemy_spawn.change_diff(0, 0, 0.65, 0.35, 0)
+			enemy_spawn.change_diff(0, 0, 0.65, 0.35, 0, 0, 0)
 			animation_player.speed_scale = 1.9
 		10:
-			enemy_spawn.change_diff(0, 0, 0.5, 0.45, 0.05)
+			enemy_spawn.change_diff(0, 0, 0.5, 0.45, 0.05, 0.8, 1.6)
 			animation_player.speed_scale = 2
 		11:
-			enemy_spawn.change_diff(0, 0, 0.3, 0.55, 0.15)
+			enemy_spawn.change_diff(0, 0, 0, 0, 1.0, 2.0, 3.0)
 			animation_player.speed_scale = 2.25
 		12:
-			enemy_spawn.change_diff(0, 0, 0.1, 0.6, 0.3)
+			enemy_spawn.change_diff(0, 0, 0.1, 0.6, 0.3, 0.7, 1.2)
 			animation_player.speed_scale = 2.5
 			$FireSFX.play()
 	
